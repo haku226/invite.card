@@ -5,108 +5,332 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>박종준 &amp; 최원경 결혼식에 초대합니다</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;600&display=swap');
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Noto Serif KR', serif;
-      background-color: #f7f5f2;
+      background-color: #f4f1ec;
       color: #333;
       display: flex;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 0;
     }
+
     .card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: #ffffff;
-      border: 1px solid #e6e0d6;
-      padding: 48px 28px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    /* 상단 타이틀 & 메인 사진 */
+    .hero {
+      padding: 44px 24px 32px;
       text-align: center;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     }
+
     .subtitle {
-      font-size: 12px;
-      letter-spacing: 3px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3.5px;
       color: #9c8c74;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
+
     h1 {
       font-size: 22px;
       font-weight: 600;
-      margin-bottom: 28px;
+      letter-spacing: 2px;
       color: #222;
+      margin-bottom: 24px;
     }
-    .divider {
-      width: 32px;
-      height: 1px;
-      background: #c8bfb0;
-      margin: 28px auto;
+
+    .main-photo-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 140px 140px 8px 8px;
+      overflow: hidden;
+      background-color: #efeae2;
+      position: relative;
+      border: 1px solid #e6dfd5;
     }
+
+    .main-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-date {
+      margin-top: 24px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    /* 공통 섹션 스타일 */
+    .section {
+      padding: 44px 28px;
+      text-align: center;
+      border-top: 1px solid #f2ede6;
+    }
+
+    .section-label {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #a6957c;
+      margin-bottom: 20px;
+      display: block;
+    }
+
     .greeting {
       font-size: 14px;
-      line-height: 2;
+      line-height: 2.1;
       color: #555;
       word-break: keep-all;
     }
+
+    .divider {
+      width: 28px;
+      height: 1px;
+      background: #d4cbbd;
+      margin: 28px auto;
+    }
+
     .parents {
       font-size: 14px;
-      line-height: 2.1;
+      line-height: 2.2;
       color: #222;
     }
+
     .parents span {
       font-size: 12px;
-      color: #777;
-      margin: 0 4px;
+      color: #888;
+      margin: 0 5px;
     }
+
+    /* 갤러리 영역 */
+    .gallery-section {
+      background-color: #faf8f5;
+      padding: 44px 20px;
+      text-align: center;
+      border-top: 1px solid #f2ede6;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #ede7de;
+      cursor: pointer;
+      border: 1px solid #e6dfd5;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    /* 예식 장소 안내 */
     .info-box {
       background: #faf8f5;
-      padding: 20px 16px;
-      border-radius: 6px;
+      padding: 24px 16px;
+      border-radius: 8px;
       font-size: 14px;
       line-height: 1.9;
+      border: 1px solid #ece5db;
     }
-    .info-title {
+
+    .venue-name {
+      font-size: 16px;
       font-weight: 600;
-      color: #7a6a53;
-      margin-bottom: 6px;
+      color: #222;
+      margin-top: 4px;
     }
+
     .address {
+      font-family: 'Noto Sans KR', sans-serif;
       font-size: 13px;
       color: #666;
       margin-top: 4px;
+    }
+
+    .map-links {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      justify-content: center;
+    }
+
+    .map-btn {
+      flex: 1;
+      padding: 10px 0;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 12px;
+      text-decoration: none;
+      color: #444;
+      background: #fff;
+      border: 1px solid #dcd3c6;
+      border-radius: 6px;
+    }
+
+    .footer {
+      padding: 28px 20px 36px;
+      text-align: center;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      color: #aaa;
+      background-color: #f9f7f4;
+    }
+
+    /* 사진 클릭 확대 모달 */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 6px;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="subtitle">WEDDING INVITATION</div>
-    <h1>박종준 &amp; 최원경</h1>
+    <!-- 1. 메인 커버 & 대표 사진 -->
+    <div class="hero">
+      <div class="subtitle">WEDDING INVITATION</div>
+      <h1>박종준 &amp; 최원경</h1>
 
-    <div class="divider"></div>
+      <div class="main-photo-wrap">
+        <img
+          src="main.jpg"
+          alt="메인 웨딩 사진"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22533%22 viewBox=%220 0 400 533%22><rect width=%22400%22 height=%22533%22 fill=%22%23efeae2%22/><text x=%2250%25%22 y=%2248%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2214%22 fill=%22%239c8c74%22>MAIN PHOTO</text><text x=%2250%25%22 y=%2253%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%23b5a792%22>(main.jpg)</text></svg>'"
+        />
+      </div>
 
-    <p class="greeting">
-      서로가 마주보며 다져온 사랑을<br />
-      이제 함께 한 곳을 바라보며<br />
-      걸어갈 수 있는 큰 사랑으로 키우고자 합니다.<br />
-      저희 두 사람이 사랑의 이름으로 지켜나갈 수 있게<br />
-      앞날을 축복해 주시면 감사하겠습니다.
-    </p>
-
-    <div class="divider"></div>
-
-    <div class="parents">
-      <div>박양회 · 이영선 <span>의 아들</span> <strong>박종준</strong></div>
-      <div>최병인 · 조순희 <span>의 딸</span> <strong>최원경</strong></div>
+      <div class="hero-date">
+        2027년 3월 14일 토요일 오후 1시 30분<br />
+        더채플앳청담 6층 채플홀
+      </div>
     </div>
 
-    <div class="divider"></div>
+    <!-- 2. 인사말 & 혼주 성함 -->
+    <div class="section">
+      <span class="section-label">INVITATION</span>
+      <p class="greeting">
+        서로가 마주보며 다져온 사랑을<br />
+        이제 함께 한 곳을 바라보며<br />
+        걸어갈 수 있는 큰 사랑으로 키우고자 합니다.<br />
+        저희 두 사람이 사랑의 이름으로 지켜나갈 수 있게<br />
+        앞날을 축복해 주시면 감사하겠습니다.
+      </p>
 
-    <div class="info-box">
-      <div class="info-title">예식 안내</div>
-      <div>2027년 3월 14일 일요일 오후 1시 30분</div>
-      <div><strong>더채플앳청담 6층 채플홀</strong></div>
-      <div class="address">서울특별시 강남구 선릉로 757</div>
+      <div class="divider"></div>
+
+      <div class="parents">
+        <div>박양회 · 이영선 <span>의 아들</span> <strong>박종준</strong></div>
+        <div>최병인 · 조순희 <span>의 딸</span> <strong>최원경</strong></div>
+      </div>
+    </div>
+
+    <!-- 3. 웨딩 갤러리 (4칸) -->
+    <div class="gallery-section">
+      <span class="section-label">GALLERY</span>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openModal(this)">
+          <img
+            src="photo1.jpg"
+            alt="웨딩 사진 1"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22><rect width=%22300%22 height=%22300%22 fill=%22%23ede7de%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%239c8c74%22>photo1.jpg</text></svg>'"
+          />
+        </div>
+        <div class="gallery-item" onclick="openModal(this)">
+          <img
+            src="photo2.jpg"
+            alt="웨딩 사진 2"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22><rect width=%22300%22 height=%22300%22 fill=%22%23ede7de%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%239c8c74%22>photo2.jpg</text></svg>'"
+          />
+        </div>
+        <div class="gallery-item" onclick="openModal(this)">
+          <img
+            src="photo3.jpg"
+            alt="웨딩 사진 3"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22><rect width=%22300%22 height=%22300%22 fill=%22%23ede7de%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%239c8c74%22>photo3.jpg</text></svg>'"
+          />
+        </div>
+        <div class="gallery-item" onclick="openModal(this)">
+          <img
+            src="photo4.jpg"
+            alt="웨딩 사진 4"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22><rect width=%22300%22 height=%22300%22 fill=%22%23ede7de%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2212%22 fill=%22%239c8c74%22>photo4.jpg</text></svg>'"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 오시는 길 -->
+    <div class="section">
+      <span class="section-label">LOCATION</span>
+      <div class="info-box">
+        <div>2027년 3월 14일 토요일 오후 1시 30분</div>
+        <div class="venue-name">더채플앳청담 6층 채플홀</div>
+        <div class="address">서울특별시 강남구 선릉로 757</div>
+
+        <div class="map-links">
+          <a class="map-btn" href="https://map.naver.com/p/search/더채플앳청담" target="_blank">네이버지도</a>
+          <a class="map-btn" href="https://map.kakao.com/link/search/더채플앳청담" target="_blank">카카오맵</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      PARK JONGJUN &amp; CHOI WONKYUNG
     </div>
   </div>
+
+  <!-- 사진 클릭 시 크게 보기 -->
+  <div class="modal" id="photoModal" onclick="this.classList.remove('open')">
+    <img id="modalImg" src="" alt="확대 사진" />
+  </div>
+
+  <script>
+    function openModal(el) {
+      const src = el.querySelector('img').src;
+      document.getElementById('modalImg').src = src;
+      document.getElementById('photoModal').classList.add('open');
+    }
+  </script>
 </body>
 </html>
