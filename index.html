@@ -28,7 +28,7 @@
 
     /* 상단 타이틀 & 메인 사진 */
     .hero {
-      padding: 44px 24px 32px;
+      padding: 44px 24px 36px;
       text-align: center;
     }
 
@@ -51,8 +51,10 @@
 
     .main-photo-wrap {
       width: 100%;
+      max-width: 240px;
+      margin: 0 auto;
       aspect-ratio: 3 / 4;
-      border-radius: 140px 140px 8px 8px;
+      border-radius: 120px 120px 8px 8px;
       overflow: hidden;
       background-color: #efeae2;
       position: relative;
@@ -193,13 +195,28 @@
       border-radius: 6px;
     }
 
-    /* 마음 전할 곳 (계좌번호 아코디언) */
+    /* 마음 전하실 곳 (계좌번호 아코디언) */
+    .account-title {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      color: #cf8a8a;
+      margin-bottom: 28px;
+    }
+
     .account-desc {
-      font-size: 13px;
-      color: #666;
-      line-height: 1.8;
-      margin-bottom: 24px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: #333;
+      line-height: 2;
+      margin-bottom: 32px;
       word-break: keep-all;
+    }
+
+    .account-desc p + p {
+      margin-top: 20px;
     }
 
     .accordion {
@@ -424,13 +441,20 @@
       </div>
     </div>
 
-    <!-- 5. 마음 전할 곳 (계좌번호) -->
+    <!-- 5. 마음 전하실 곳 (계좌번호) -->
     <div class="section">
-      <span class="section-label">ACCOUNT</span>
-      <p class="account-desc">
-        참석이 어려우신 분들을 위해 기재하였습니다.<br />
-        너그러운 마음으로 양해 부탁드립니다.
-      </p>
+      <h2 class="account-title">마음 전하실 곳</h2>
+      <div class="account-desc">
+        <p>
+          멀리서도 축하의 마음을<br />
+          전하고 싶으신 분들을 위해<br />
+          계좌번호를 안내드립니다.
+        </p>
+        <p>
+          소중한 축하를 보내주셔서 감사드리며,<br />
+          따뜻한 마음에 깊이 감사드립니다.
+        </p>
+      </div>
 
       <div class="accordion">
         <!-- 신랑측 계좌 -->
@@ -443,9 +467,9 @@
             <div class="account-row">
               <div class="account-info">
                 <div><span class="account-role">신랑</span> <strong>박종준</strong></div>
-                <div class="account-num">[은행명] 000-000000-00-000</div>
+                <div class="account-num">국민은행 701002-00-060374</div>
               </div>
-              <button class="copy-btn" type="button" onclick="copyAccount('000-000000-00-000', this)">복사</button>
+              <button class="copy-btn" type="button" onclick="copyAccount('701002-00-060374', this)">복사</button>
             </div>
           </div>
         </div>
@@ -460,9 +484,9 @@
             <div class="account-row">
               <div class="account-info">
                 <div><span class="account-role">신부</span> <strong>최원경</strong></div>
-                <div class="account-num">[은행명] 000-000000-00-000</div>
+                <div class="account-num">우리은행 10020-53-335690</div>
               </div>
-              <button class="copy-btn" type="button" onclick="copyAccount('000-000000-00-000', this)">복사</button>
+              <button class="copy-btn" type="button" onclick="copyAccount('10020-53-335690', this)">복사</button>
             </div>
           </div>
         </div>
