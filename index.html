@@ -152,7 +152,7 @@
       transform: scale(1.03);
     }
 
-    /* 예식 장소 안내 */
+    /* 예식 장소 & 교통·주차 안내 */
     .info-box {
       background: #faf8f5;
       padding: 24px 16px;
@@ -193,6 +193,49 @@
       background: #fff;
       border: 1px solid #dcd3c6;
       border-radius: 6px;
+    }
+
+    .transport-list {
+      margin-top: 24px;
+      text-align: left;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .transport-item {
+      padding: 16px 4px;
+      border-bottom: 1px solid #f0ebe3;
+    }
+
+    .transport-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .transport-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #7a6a53;
+      margin-bottom: 6px;
+    }
+
+    .transport-desc {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #555;
+      word-break: keep-all;
+    }
+
+    .transport-desc strong {
+      font-weight: 500;
+      color: #333;
+    }
+
+    .transport-note {
+      display: block;
+      font-size: 12px;
+      color: #888;
+      margin-top: 3px;
     }
 
     /* 마음 전하실 곳 (계좌번호 아코디언) */
@@ -426,7 +469,7 @@
       </div>
     </div>
 
-    <!-- 4. 오시는 길 -->
+    <!-- 4. 오시는 길 (지하철·셔틀·버스·주차 안내 포함) -->
     <div class="section">
       <span class="section-label">LOCATION</span>
       <div class="info-box">
@@ -437,6 +480,40 @@
         <div class="map-links">
           <a class="map-btn" href="https://map.naver.com/p/search/더채플앳청담" target="_blank">네이버지도</a>
           <a class="map-btn" href="https://map.kakao.com/link/search/더채플앳청담" target="_blank">카카오맵</a>
+        </div>
+      </div>
+
+      <div class="transport-list">
+        <div class="transport-item">
+          <div class="transport-title">지하철 안내</div>
+          <div class="transport-desc">
+            <strong>7호선 · 수인분당선 강남구청역 3-1번 출구</strong><br />
+            출구로 나와 좌측 방향으로 직진 도보 약 8분 (570m)
+          </div>
+        </div>
+
+        <div class="transport-item">
+          <div class="transport-title">셔틀버스 안내</div>
+          <div class="transport-desc">
+            <strong>강남구청역 3번 출구</strong> 앞 100m (파리바게트 앞) 수시 운행
+          </div>
+        </div>
+
+        <div class="transport-item">
+          <div class="transport-title">버스 안내</div>
+          <div class="transport-desc">
+            <strong>영동고교</strong> 정류장 하차 후 학동사거리 방면 도보 100m<br />
+            <span class="transport-note">간선 301, 342, 472 / 지선 3011, 4312</span>
+          </div>
+        </div>
+
+        <div class="transport-item">
+          <div class="transport-title">주차 안내</div>
+          <div class="transport-desc">
+            학동사거리에서 강남구청 방면 50m 앞 우측 위치<br />
+            <strong>하객 1시간 30분 무료 주차</strong> (초과 시 10분당 1,000원)
+            <span class="transport-note">※ 건물 내 주차장 만차 시 외부 연계 주차장으로 안내되며, 일반 차량은 발렛이 운영되지 않습니다.</span>
+          </div>
         </div>
       </div>
     </div>
